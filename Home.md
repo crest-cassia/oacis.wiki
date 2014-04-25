@@ -1,1 +1,3 @@
-Welcome to the cassia wiki!
+Welcome to the OACIS wiki!
+
+- [[List of publications]]
