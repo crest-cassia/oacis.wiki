@@ -32,7 +32,7 @@ It is possible to submit jobs either to laptops or high-end super-computers in a
 The data structure has three layers: "Simulator"-"ParameterSet"-"Run".
 Each simulator has several parameter sets, and each parameter set has several runs.
 - "Simulator" denotes a simulator, which usually corresponds to one executable program.
-  - Simulator has the information that these three parameters are required (parameter definitions) and the path to the simulator.
+  - Simulator has the information about the required parameters (parameter definitions) and the path to the simulator.
     - An example of parameter definitions looks like this.
     ```json
     {
@@ -42,7 +42,7 @@ Each simulator has several parameter sets, and each parameter set has several ru
     }
     ```
 - "ParameterSet" corresponds to a set of parameters.
-  - For example, when a simulator has two control parameters `p1` and `p2`, a set `{p1: 3, p2: 5}` corresponds to a parameter set.
-- "Run" is an independent simulation run. Runs in a parameter set have different random number seeds.
+  - For example, when a simulator has two control parameters `L`, `N` and `v`, a set `{L: 100.0, N: 5, v: 30.0}` corresponds to a parameter set.
+- "Run" is an independent simulation run. Each run in a parameter set have a unique random number seed.
 
 For each "Run", OACIS create a shell script to execute a simulation job.
