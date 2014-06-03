@@ -67,7 +67,8 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
 2. install dependent libraries (ruby gems) using bundle command
 
   ```sh
-  bundle install --path=vendor/bundle   # dependent libraries are installed into vendor/bundle directory
+  bundle install --path=vendor/bundle
+  # dependent libraries are installed into vendor/bundle directory
   ```
 
 3. launch daemons
