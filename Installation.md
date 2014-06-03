@@ -3,6 +3,9 @@
 - OACIS server
   - *nix OS
     - Mac OS X, Ubuntu, and CentOS are most extensively tested.
+  - We strongly recommend you to launch OACIS within intranet.
+    - This is because OACIS can execute an arbitrary command in principle. If a malicious user have an access to OACIS, he/she can crack the computational hosts.
+    - To avoid security problems, we recommend OACIS to be operated in intranet and limit user access using firewall.
 - Computational server
   - *nix OS
     - Mac OS X, Ubuntu, and CentOS are most extensively tested. It should work on any *nix systems including cygwin as long as they have bash.
