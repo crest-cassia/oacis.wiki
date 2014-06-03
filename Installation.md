@@ -54,7 +54,7 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
   gem install bundler
   ```
 
-## setting up OACIS
+## Setting up OACIS
 
 1. clone the repository on your machine and checkout the master branch
 
@@ -89,3 +89,6 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
 5. You can verify that "worker" process is also running. Click "Jobs" link in the navigation bar (a black bar on top of the page).
   - You'll find a message "Worker process is running" near top if the worker processes are running properly.
 
+## Security
+
+OACIS does not provide any user authentication. Therefore, it is accessible from any host in the network by default.
