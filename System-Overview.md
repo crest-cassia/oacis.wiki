@@ -11,7 +11,7 @@ The following figures shows a system overview.
 In addition to the application server developed on Rails, there are background daemon processes named "worker", which submits jobs to remote hosts, checks the status of the submitted jobs, and downloads the results after the jobs are finished.
 In short, the application server is responsible for the request handling and data management while the worker processes are responsible for the communication between remote servers.
 
-[[/images/SystemOverview.png]]
+[[/images/SystemOverview.png|align=center|height=400px]]
 
 ## Typical sequence
 
