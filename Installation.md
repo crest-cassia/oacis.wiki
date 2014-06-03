@@ -68,22 +68,20 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
   ```
 
 3. launch daemons
-
   ```sh
   bundle exec rake daemon:start
   ```
-
   - to stop the daemons,
 
     ```sh
     bundle exec rake daemon:stop
     ```
-
   - to restart daemons,
 
     ```sh
     bundle exec rake daemon:restart
     ```
-
 4. Visit [http://localhost:3000](http://localhost:3000) using a browser. You'll find a top page of OACIS!!
+5. You can verify that "worker" process is also running. Click "Jobs" link in the navigation bar (a black bar on top of the page).
+  - You'll find a message "Worker process is running" near top if the worker processes are running properly.
 
