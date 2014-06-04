@@ -18,7 +18,7 @@
 - MongoDB 2.4 [official page](http://www.mongodb.org/)
 - bundler (http://bundler.io/)
 
-### An installation procedure for Mac OS X
+#### An installation procedure for Mac OS X
 
 If you are using [homebrew](http://brew.sh/) as a package manager, installation is easy.
 
@@ -89,6 +89,26 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
 5. You can verify that "worker" process is also running. Click "Jobs" link in the navigation bar (a black bar on top of the page).
   - You'll find a message "Worker process is running" near top if the worker processes are running properly.
 
-## Security
+## Setting up Firewall
 
 OACIS does not provide any user authentication. Therefore, it is accessible from any host in the network by default.
+We recommend you to set up firewall to prevent unintended user to access your server.
+
+OACIS uses port 3000 and MongoDB uses 27017 by default.
+If you set up firewall so that these ports are accessible only from localhost, other malicious users can not access the server.
+
+Even when you block connections from other host, you can access OACIS via SSH port forwarding.
+If OACIS is running on "server.example.com" for example, the following command forwards the port 3000 of server.example.com to localhost:3000.
+
+```sh
+ssh -N -f -L 3000:localhost:3000 server.example.com
+```
+
+After running this command, you can access OACIS at http://localhost:3000.
+
+#### Setting up firewall for Mac OS X
+(This is one of the ways to set up firewall. The procedure may depend on each environment.)
+- You can set up firewall at "System preferences"->"Security & Privacy"->"Firewall".
+  - Enable firewall.
+  - Click "Advanced". Set "ruby" to "Block incoming connections".
+- If you install MongoDB using homebrew, the default setting allow connections only from localhost.
