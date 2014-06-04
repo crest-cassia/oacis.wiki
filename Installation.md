@@ -112,3 +112,9 @@ After running this command, you can access OACIS at http://localhost:3000.
   - Enable firewall.
   - Click "Advanced". Set "ruby" to "Block incoming connections".
 - If you install MongoDB using homebrew, the default setting allow connections only from localhost.
+
+## (Optional) Advanced setting
+
+- You can change the MongoDB database by editing `config/mongoid.yml`.
+  - to change the database name, edit [development]-[sessions]-[default]-[database] field. Its default value is "oacis_development".
+  - to change the MongoDB host and port, edit [development]-[sessions]-[default]-[hosts] field. Its default value is "localhost:27017".
