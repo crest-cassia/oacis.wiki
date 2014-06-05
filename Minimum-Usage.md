@@ -34,6 +34,8 @@ To summarize, the requirements for the simulators are
 - receive parameters as command line arguments
 - create output files in the current directory
 
+There are a few other requirements for the simulator. These are shown in [[Registering-Simualtor]] page.
+
 (Optional) You can give input parameters in JSON format instead of command line arguments. Please see advanced usage page. (TODO)
 
 ### registering a Host
@@ -50,6 +52,20 @@ Click [Host] in the navigation bar, and click [New Host] button to register a ne
 - User: <your user name>
 - Work base dir: "~/oacis_work" (You can set an arbitrary empty directory here.)
 
-"Work base dir" can be any empty directory which is writable. Below this directory, the jobs are executed.
+You will find what the other fields are at [[Registering-Host]] page.
 
+Please make directory "~/oacis_work" in advance. Below this directory, work directories for each job are created.
+
+### registering a simulator
+
+1. Click [Simulators] button in the navigation bar.
+2. Click [New simulator] button and you will find a form to register a new simulator.
+3. Fill the form as follows. Leave other fields default. Meaning of other fields are shown in [[Registering-Simulator]] page.
+  - Name: "a_sample_simulator"
+  - Definition of parameters:
+    - name: "p1", type: "Integer", default: 0, description: (leave it blank)
+    - name: "p2", type: "Float", default: 5.0, description: (leave it blank)
+  - Command: ~/path/to/simulator.out  (Change this according to your environment.)
+  - Executable_on: "localhost"
+4. Click [Create Simulator] button and you will find a new simulator is registered to OACIS.
 
