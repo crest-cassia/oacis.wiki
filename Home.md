@@ -4,8 +4,8 @@ Welcome to the OACIS wiki!
 - [[System Overview]]
 - [[Installation]]
 - [[Minimum Usage]]
-- [[Registering Host]]
-- [[Registering Simulator]]
+  - [[Registering Host]]
+  - [[Registering Simulator]]
 - Advanced Usage
   - [[Storing Results in JSON]]
   - [[Recording Simulator Versions]]
