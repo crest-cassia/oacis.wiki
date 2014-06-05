@@ -60,7 +60,7 @@ Please make directory "~/oacis_work" in advance. Below this directory, work dire
 
 1. Click [Simulators] button in the navigation bar.
 2. Click [New simulator] button and you will find a form to register a new simulator.
-3. Fill the form as follows. Leave other fields default. Meaning of other fields are shown in [[Registering-Simulator]] page.
+3. Fill the form as follows. Leave other fields default. Explanations for these fields are shown in [[Registering-Simulator]] page.
   - Name: "a_sample_simulator"
   - Definition of parameters:
     - name: "p1", type: "Integer", default: 0, description: (leave it blank)
@@ -68,4 +68,22 @@ Please make directory "~/oacis_work" in advance. Below this directory, work dire
   - Command: ~/path/to/simulator.out  (Change this according to your environment.)
   - Executable_on: "localhost"
 4. Click [Create Simulator] button and you will find a new simulator is registered to OACIS.
+
+### creating a ParameterSet
+
+If you click a simulator in the simulator index page, you will find a list of parameter sets. Since no parameter sets have been created, you will find an empty list.
+
+At the bottom of that page, a button [New Parameter Set] is displayed. Click it and you will find a form to create a parameter set.
+
+Please fill in {p1: 3, p2: 1.0} and click [Create] button. Then a new parameter set is created.
+
+Tips:
+- you can also create a run in this form. To create a run, please select number of runs up to which runs are created.
+- You can create multiple parameter set at once. If you input comma separated values, multiple parameter sets are created.
+  - For example, if you input {p1: "1,2,3,4,5", p2: "1.0,2.0"}, 10 parameter sets are created.
+  - The number of parameter sets you can create at once is limited to 100 to prevent huge number of parameter sets are wrongly created by input errors.
+    - If the number of created parameter sets exceeds 100, you will get an error message.
+
+
+### submitting a job
 
