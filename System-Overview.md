@@ -29,6 +29,8 @@ It is possible to submit jobs either to laptops or high-end super-computers in a
 
 ## Data structure overview
 
+[[/images/LayeredData.png|align=center|height=300px]]
+
 The data structure has three layers: "Simulator"-"ParameterSet"-"Run".
 Each simulator has several parameter sets, and each parameter set has several runs.
 - "Simulator" denotes a simulator, which usually corresponds to one executable program.
