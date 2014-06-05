@@ -4,12 +4,14 @@ Welcome to the OACIS wiki!
 - [[System Overview]]
 - [[Installation]]
 - [[Minimum Usage]]
+- [[Registering Host]]
+- [[Registering Simulator]]
 - Advanced Usage
-  - [[Storing results in JSON]]
-  - [[Recording simulator versions]]
-  - [[Using job schedulers]]
-  - [[Registering analyzers]]
-  - [[Using command line interface]]
+  - [[Storing Results in JSON]]
+  - [[Recording Simulator Versions]]
+  - [[Using Job Schedulers]]
+  - [[Registering Analyzers]]
+  - [[Using Command-Line-Interface]]
   - [[Backup and Restore]]
 
 ## List of publications
