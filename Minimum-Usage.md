@@ -34,7 +34,7 @@ To summarize, the requirements for the simulators are
 - receive parameters as command line arguments
 - create output files in the current directory
 
-There are a few other requirements for the simulator. These are shown in [[Registering-Simualtor]] page.
+There are a few other requirements for the simulator. These are shown in [[Registering Simulator]] page.
 
 (Optional) You can give input parameters in JSON format instead of command line arguments. Please see advanced usage page. (TODO)
 
@@ -86,4 +86,3 @@ Tips:
 
 
 ### submitting a job
-
