@@ -86,3 +86,25 @@ Tips:
 
 
 ### submitting a job
+
+Create a run to submit a simulation job.
+In "Create New Runs" form, select number of runs and a host to submit to. Here please select "localhost".
+
+When you click "Preview" before you create a run, you will see a shell script which is going to be submitted.
+
+After you created a job, the job will automatically submitted to the specified host.
+
+### checking job status
+
+Clicking "Jobs" button in the navigation bar shows you a list of jobs.
+The status of the job is "created" when the job is created.
+When submitted to the remote host, the status of the run changed to "submitted".
+After the job starts, the status becomes "running" and then it becomes "finished" or "failed" depending on the return code of the simulator.
+In the list, runs having each status are shown.
+
+### accessing the job results
+
+After the job is finished, you can access the result file at each run's page.
+In that page, links to all the result files are shown. If a figure file is included, a thumbnail is shown in that page.
+If you click "About" tab, detailed information such as execution date and elapsed times are shown.
+The path where the result files are stored are also shown.
