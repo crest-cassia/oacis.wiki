@@ -2,6 +2,18 @@
 
 There are several requirements for the simulators registered in OACIS.
 
+1. Output files must be created under the current directory or its subdirectory.
+  - OACIS creates a temporary directory when executing a simulator. All the files in the temporary directory is included in the database.
+2. Receive input parameters by command line arguments or JSON file.
+  - When you give parameters using the command line arguments, the parameters are put into the command line in the defined order.
+    - For example, a simulator having parameters `p1`, `p2` and `p3`, the command to execute a job is like
+      ```sh
+      ~/path/to/simulator.out {p1} {p2} {p3} {seed}
+      ```
+      where `seed` is the random number seed.
+  - When you give parameters using JSON format, ...
+
+
 ## Fields of simulator
 
 | Filed                  | Description                                       |
