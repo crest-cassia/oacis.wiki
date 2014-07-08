@@ -15,3 +15,20 @@ Tips:
     cd ~/path/to; git describe --always
     ```
 
+- If the version information is saved in a file, the command should be
+
+    ```sh
+    cat ~/path/to/build_log.txt
+    ```
+
+## replacing the runs
+- If a certain version of the simulator turned out to have a bug, you can replace the runs executed with the invalid simulator.
+- Using command-line-interface (CLI), these runs are destroyed and replaced with new runs having the same parameters as the old ones.
+- CLI command looks like this.
+
+```sh
+./bin/oacis_cli replace_runs -s 5226f430899e532cf6000008 -q simulator_version:0.0.1
+```
+(Please replace the simulator_id and the version according to your environment.)
+
+- CLIs to destroy runs with specific versions are also provided. Please refer to the document for CLI.
