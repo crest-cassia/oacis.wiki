@@ -44,7 +44,7 @@ There are a few other requirements for the simulator. These are shown in [[Regis
 To execute a simulator, you need to register a host on which simulators are executed.
 Because OACIS connects to the remote host via ssh key authentication, please set up your remote host so that it allows the key authentication from the server where OACIS is running. (To do this, copy and paste your public key to ~/.ssh/authorized_keys on the remote server and `chmod 600 ~/.ssh/authorized_keys`.)
 
-Let's register "localhost" as a sample in this tutorial. Edit "authorized_keys" file to include your public key.
+Let's register "localhost" as a sample in this tutorial. Edit "authorized_keys" file to include your public key. Check the connection by `ssh localhost`.
 
 Click [Host] in the navigation bar, and click [New Host] button to register a new host. Please fill in the fields as follows. (Leave other fields default values.)
 
