@@ -25,6 +25,7 @@ where `{p1}`, `{p2}`, and `{seed}` are expanded to be actual values.
 
 Simulators must be built on the remote host in advance by yourself.
 OACIS does not prepare your executables. What OACIS knows about a simulator is the command to run the simulator, i.e., `~/path/to/my_simulator.out` in this case.
+(If you just want to see what is going on, use `echo` command.)
 
 The result files created by the simulator must be in the current directory.
 When running a simulator, OACIS creates a work directory for each run, and the simulation command is executed there.
