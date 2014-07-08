@@ -2,7 +2,7 @@ Simulation resuls managed by OACIS are stored in a file system and MonogDB.
 Here, how to backup and restore the data on OACIS is shown.
 - Note:
   - `public directory` (you can see it on OACIS home dirctory) contains all directory according to simulators, parameter_sets, runs, analyzers and analyses, where we call the records on MongoDB `collection`.
-  - Here, we use db_name `oacis_development` (you can find the db_name in config/mongoid.yml.).
+  - Here, we use db_name "oacis_development" (you can find the db_name in config/mongoid.yml.).
 
 ## Backup `collections`
 
@@ -44,7 +44,7 @@ After you input the following command, you can get collection data in "./dump" d
 
 3. Backup `collections` related with a simulator
 
-  If you want to backup `collections` related with a simulator, use script `db_backup.rb`.
+  If you want to backup `collections` related with a simulator, use a script `db_backup.rb`.
 
   ```sh
   #change directory to OACIS home
@@ -56,7 +56,7 @@ After you input the following command, you can get collection data in "./dump" d
 
 ## Restore `collections`
 
-  Input the following command on a machine in which another MongoDB process is running.
+  Input the following command.
 
 ```sh
 mongorestore --db oacis_development /path/to/DB_data/dump/oacis_development
