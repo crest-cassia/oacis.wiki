@@ -83,7 +83,7 @@ Tips:
     - Download archives(.tar.bz2)
 
   - Overwritting collections
-    - It is not recommended since OACIS will not run and may not work again without reinstall it.
+    - It is not recommended since OACIS will not run and may not work again without reinstalling it.
     - From the above reason, you should initialize db before restoring `collections`.
     - However, it is probably possible to restore collections which includes different names of simulators.
       - This is because the ObjectId is always unique when the simulator name is not same. See detail in [MongoDB ObjectId](http://docs.mongodb.org/manual/reference/object-id/).
