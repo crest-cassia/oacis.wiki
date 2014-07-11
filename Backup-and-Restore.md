@@ -99,6 +99,88 @@ Tips:
 
     ```diff
     - database: oacis_development
-    +  database: oacis_new
+    + database: oacis_new
     ```
 
+## Backup `public directory`
+
+For example, OACIS archives result directories as following.
+
+
+| `collection`    | id                       | path                                                                                                                            |
+| --------------- |:------------------------:| :------------------------------------------------------------------------------------------------------------------------------ |
+| Simulator       | 526638c781e31e98cf000001 | ./public/Result_development/526638c781e31e98cf000001                                                                            |
+| ParameterSet    | 5327fbc281e31e035f000001 | ./public/Result_development/526638c781e31e98cf000001/5327fbc281e31e035f000001                                                   |
+| Run             | 5327fbc281e31e035f000002 | ./public/Result_development/526638c781e31e98cf000001/5327fbc281e31e035f000001/5327fbc281e31e035f000002                          |
+| Analysis on Run | 5384627781e31ea7d7000002 | ./public/Result_development/526638c781e31e98cf000001/5327fbc281e31e035f000001/5327fbc281e31e035f000002/5384627781e31ea7d7000002 |
+
+Moreover, ziped archive files on Simulator(526638c781e31e98cf000001) are stored under the Simulator path.
+Therefore, backup or restore file system so as to copy from or copy to all directories and files under public/Result_development/Simulator_path.
+
+1. Backup all `public directory`
+
+  - difference copy to local host
+
+  ```sh
+  rsync -av -P --delete /path/to/OACIS/public/Reuslt_development/526638c781e31e98cf000001 /path/to/backup_dir/Reuslt_development/
+  ```
+
+  - difference copy to remote host
+  ```sh
+  rsync -av -P --delete  -e "ssh -i ~/.ssh/id_rsa" /path/to/OACIS/public/Reuslt_development/526638c781e31e98cf000001 /path/to/backup_dir/Reuslt_development/
+  ```
+
+  - Tips:
+
+    - By using `cp -r` or `scp -r`, the directory structure may not same as `public directory` structure.
+
+2. Restore `public directory`
+
+  - difference copy from local host
+
+  ```sh
+  rsync -av -P /path/to/backup_dir/Reuslt_development/526638c781e31e98cf000001 /path/to/OACIS/public/Reuslt_development/
+  ```
+
+  - difference copy from remote host
+
+  ```sh
+  rsync -avz -P -e "ssh -i ~/.ssh/id_rsa" username@oacishost:/path/to/backup_dir/Reuslt_development/526638c781e31e98cf000001 /path/to/OACIS/public/Reuslt_development/
+  ```
+
+  - Tips:
+
+    - Initialize `public directory`
+
+    ```sh
+    rm -rf /path/to/OACIS/public/Result_development/*
+    ```
+
+      - Note: `collection` is not initialized when the above command. (See Initialize db on the above page.)
+
+#### References
+- MongoDB mongodump: (http://docs.mongodb.org/manual/reference/program/mongodump/)
+- MongoDB mongorestore: (http://docs.mongodb.org/manual/reference/program/mongorestore/)
+- MongoDB ObjectID: (http://docs.mongodb.org/manual/reference/object-id/)
+
+### READ_ONLY Mode
+
+Considering to share your simulation results with remote researchers, you can run OACIS on a public host.
+In the above case, to make the public host be safe, you should run OACIS with READ_ONLY mode.
+When OACIS is running with READ_ONLY mode, users can only view the list of ParameterSet, the results on Run, and so on.
+
+- Disable actions
+  - Create, Edit and Destroy for all objects including Host.
+
+- How to run OACIS with READ_ONLY mode
+
+  - Start OASIC with the following command.
+
+  ```sh
+  bundle exec rake daemon:start OACIS_READ_ONLY=1
+  ```
+- Tips:
+
+  - Shearing your results
+
+    You can run two OACIS processes on local host and public host. Then you can backup OACIS on local host and restore the data on public host on a periodic basis. This is a simple way to share your data with the others.
