@@ -6,159 +6,70 @@ Here, the procedures for creating a backup and restoring the data are shown.
   - Records are stored in db named "oacis_development" by default.
     - If you changed the name of the db, please change the commands shown in this page appropriately.
 
-## Backup `collections`
+## Making a backup
 
-After you input the following command, you can get collection data in "./dump" directory.
+### Backup of DB
 
-1. Backup all `collection`
+The following command makes a serialized files into "./dump" directory.
 
-  Input the following command.
+- to dump all the collections, run the following command
 
   ``` sh
   mongodump --db oacis_development
   ```
 
-2. Backup a specified `collection`
-
-  If you want to backup a specificated `collection`, input the following command
-
-  ``` sh
-  #get ObjectId of Simulator
-  mongo oacis_development --eval 'db.simulators.find( { name: "ToyProblem01"}).map( function(u) { return u._id; } )'
-  > ObjectId("526638c781e31e98cf000001")
-
-  #get Simulator collection
-  mongodump --db oacis_development --collection simulators -q '{_id: ObjectId("526638c781e31e98cf000001")}'
-  #get ParameterSet collection
-  mongodump --db oacis_development --collection parameter_sets -q '{simulator_id: ObjectId("526638c781e31e98cf000001")}'
-  #get Run collection
-  mongodump --db oacis_development --collection runs -q '{simulator_id: ObjectId("526638c781e31e98cf000001")}'
-
-  #get ObjectIds of Analyzers
-  mongo oacis_development --eval 'db.analyzers.find( { simulator_id: ObjectId("526638c781e31e98cf000001")} ).map( function(u) { return u._id; } )'
-  > ObjectId("526638c781e31e98cf000004"),ObjectId("52fde12081e31ed67f00008b")
-
-  #get Analyzer collection
-  mongodump --db oacis_development --collection analyzers -q '{_id: { $in: [ObjectId("526638c781e31e98cf000004"),ObjectId("52fde12081e31ed67f00008b")]} }'
-  #get Analysis collection
-  mongodump --db oacis_development --collection analyses -q '{analyzer_id: { $in: [ObjectId("526638c781e31e98cf000004"),ObjectId("52fde12081e31ed67f00008b")]} }'
-  ```
-
-3. Backup `collections` related with a simulator
-
-  If you want to backup `collections` related with a simulator, use a script `db_backup.rb`.
+- to dump the collections which belongs to a simulator, use db_backup command in the bin directory
 
   ```sh
-  #change directory to OACIS home
-  cd /path/to/OACIS
-  ./bin/db_backup.rb
-  > Enter a name of Simulator
-  SampleSimulator[Enter]
+  ./bin/db_backup.rb   # you are asked to input the name of the simulator
   ```
 
-## Restore `collections`
+### Backup of files
 
-  Input the following command.
+Result files are stored in `public/Result_development` directory.
+Under this directory, sub-directories are created for each simulator where results for each simulator are stored.
+
+- to make a backup for all the simulators, make a copy of the "Result_development" directory.
+  - please refer to the help of rsync for the command-line options
+
+  ```sh
+  rsync -av -P --delete /path/to/OACIS/public/Result_development /backup_dir
+  ```
+  - Tips:
+
+    - We recommend to use `rsync` rather than `cp -r` or `scp -r` because the directory structure may change when a directory already exists in the target directory.
+
+- to make a backup for a specific simulator, make a copy of "Result_development/#{simulator_id}" directory.
+
+  ```sh
+  rsync -av -P --delete /path/to/OACIS/public/Result_development/XXXX /backup_dir/Result_development
+  ```
+
+## Restoring the data
+
+### Restoring DB
+- Run the following command,
+  - IMPORTANT! : the command deletes all the collections used in OACIS. Please make sure the database is properly dumped before running the command.
 
 ```sh
+# clear the existing collection first.
+mongo  oacis_development --eval 'db.dropDatabase();'
 mongorestore --db oacis_development /path/to/DB_data/dump/oacis_development
 ```
 
-Tips:
+### Restoring files
 
-  - Initialize db
-
-    Input the following command.
-
-    ```sh
-    mongo  oacis_development --eval 'db.dropDatabase();'
-    ```
-
-  - Enabled OACIS functions via restoring `collections`
-    - Display plots
-    - Display parameter_set list, run list
-    - E.t.c.
-
-  - Enabled OACIS functions after restoring `collections` and restoring `public directory`
-    - View files in result directory
-    - Create new ParameterSet and/or Run
-    - Download archives(.tar.bz2)
-
-  - Overwritting collections
-    - It is not recommended since OACIS will not run and may not work again without reinstalling it.
-    - From the above reason, you should initialize db before restoring `collections`.
-    - However, it is probably possible to restore collections which includes different names of simulators.
-      - This is because the ObjectId is always unique when the simulator name is not same. See detail in [MongoDB ObjectId](http://docs.mongodb.org/manual/reference/object-id/).
-
-  - Change the db_name before restoring `collections`
-    - It is not recommended since you can not access to previous collections.
-
-    ```sh
-    #change directory to OACIS home
-    cd /path/to/OACIS
-    vim config/mongoid.yml
-    ```
-
-    ```diff
-    - database: oacis_development
-    + database: oacis_new
-    ```
-
-## Backup `public directory`
-
-For example, OACIS archives result directories as following.
-
-
-| `collection`    | id                       | path                                                                                                                            |
-| --------------- |:------------------------:| :------------------------------------------------------------------------------------------------------------------------------ |
-| Simulator       | 526638c781e31e98cf000001 | ./public/Result_development/526638c781e31e98cf000001                                                                            |
-| ParameterSet    | 5327fbc281e31e035f000001 | ./public/Result_development/526638c781e31e98cf000001/5327fbc281e31e035f000001                                                   |
-| Run             | 5327fbc281e31e035f000002 | ./public/Result_development/526638c781e31e98cf000001/5327fbc281e31e035f000001/5327fbc281e31e035f000002                          |
-| Analysis on Run | 5384627781e31ea7d7000002 | ./public/Result_development/526638c781e31e98cf000001/5327fbc281e31e035f000001/5327fbc281e31e035f000002/5384627781e31ea7d7000002 |
-
-Moreover, ziped archive files on Simulator(526638c781e31e98cf000001) are stored under the Simulator path.
-Therefore, backup or restore file system so as to copy from or copy to all directories and files under public/Result_development/Simulator_path.
-
-1. Backup all `public directory`
-
-  - difference copy to local host
+- To restore `public directory`, run the following command
 
   ```sh
-  rsync -av -P --delete /path/to/OACIS/public/Reuslt_development/526638c781e31e98cf000001 /path/to/backup_dir/Reuslt_development/
+  rsync -av -P /backup_dir/Result_development /path/to/OACIS/public
   ```
 
-  - difference copy to remote host
-  ```sh
-  rsync -av -P --delete  -e "ssh -i ~/.ssh/id_rsa" /path/to/OACIS/public/Reuslt_development/526638c781e31e98cf000001 /path/to/backup_dir/Reuslt_development/
-  ```
-
-  - Tips:
-
-    - By using `cp -r` or `scp -r`, the directory structure may not same as `public directory` structure.
-
-2. Restore `public directory`
-
-  - difference copy from local host
-
-  ```sh
-  rsync -av -P /path/to/backup_dir/Reuslt_development/526638c781e31e98cf000001 /path/to/OACIS/public/Reuslt_development/
-  ```
-
-  - difference copy from remote host
-
-  ```sh
-  rsync -avz -P -e "ssh -i ~/.ssh/id_rsa" username@oacishost:/path/to/backup_dir/Reuslt_development/526638c781e31e98cf000001 /path/to/OACIS/public/Reuslt_development/
-  ```
-
-  - Tips:
-
-    - Initialize `public directory`
+  - Tips: to initialize public directory
 
     ```sh
     rm -rf /path/to/OACIS/public/Result_development/*
     ```
-
-      - Note: `collection` is not initialized when the above command. (See Initialize db on the above page.)
 
 #### References
 - MongoDB mongodump: (http://docs.mongodb.org/manual/reference/program/mongodump/)
