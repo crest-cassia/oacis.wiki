@@ -1,8 +1,10 @@
 Simulation resuls managed by OACIS are stored in a file system and MonogDB.
-Here, how to backup and restore the data on OACIS is shown.
+Here, the procedures for creating a backup and restoring the data are shown.
+
 - Note:
-  - `public directory` (you can see it on OACIS home dirctory) contains all directory according to simulators, parameter_sets, runs, analyzers and analyses, where we call the records on MongoDB `collection`.
-  - Here, we use db_name "oacis_development" (you can find the db_name in config/mongoid.yml.).
+  - All the output files are stored under `public` directory which you can find in OACIS home directory.
+  - Records are stored in db named "oacis_development" by default.
+    - If you changed the name of the db, please change the commands shown in this page appropriately.
 
 ## Backup `collections`
 
