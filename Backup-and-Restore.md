@@ -39,7 +39,7 @@ Under this directory, sub-directories are created for each simulator where resul
 
     - We recommend to use `rsync` rather than `cp -r` or `scp -r` because the directory structure may change when a directory already exists in the target directory.
 
-- to make a backup for a specific simulator, make a copy of "Result_development/#{simulator_id}" directory.
+- to make a backup for a specific simulator, make a copy of "Result_development/{simulator_id}" directory.
 
   ```sh
   rsync -av -P --delete /path/to/OACIS/public/Result_development/XXXX /backup_dir/Result_development
