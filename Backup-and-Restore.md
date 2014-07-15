@@ -78,7 +78,7 @@ mongorestore --db oacis_development /path/to/DB_data/dump/oacis_development
 
 ## READ_ONLY Mode
 
-[[/images/sync_oacis.png|align=center|height=350px]]
+[[/images/sync_oacis.png|align=center|height=300px]]
 
 When you want to share your results with the researcher at a remote site, READ_ONLY mode of OACIS is quite useful.
 If you launch OACIS in READ_ONLY mode, creating collections (simulators, parameter sets, runs, hosts, analyzers, and analyses) are prohibited, so it is not possible to submit a job or register a simulator.
