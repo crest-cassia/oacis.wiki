@@ -78,24 +78,34 @@ mongorestore --db oacis_development /path/to/DB_data/dump/oacis_development
 
 ## READ_ONLY Mode
 
-[[/images/sync_oacis.pdf|align=center|height=400px]]
+[[/images/sync_oacis.png|align=center|height=350px]]
 
-Considering to share your simulation results with remote researchers, you can run OACIS on a public host.
-In the above case, to make the public host be safe, you should run OACIS with READ_ONLY mode.
-When OACIS is running with READ_ONLY mode, users can only view the list of ParameterSet, the results on Run, and so on.
+When you want to share your results with the researcher at a remote site, READ_ONLY mode of OACIS is quite useful.
+If you launch OACIS in READ_ONLY mode, creating collections (simulators, parameter sets, runs, hosts, analyzers, and analyses) are prohibited, so it is not possible to submit a job or register a simulator.
+Therefore, you can more safely run OACIS server in a public network. (If you want to limit accessible people, please add authentication.)
 
-- Disable actions
-  - Create, Edit and Destroy for all objects including Host.
+Typical work flow is the following. (See the above figure.)
+1. A researcher submit jobs to his computational server.
+    - the results are stored in his OACIS.
+2. The researcher synchronize his data to the remote OACIS server using backup and restore commands.
+    - OACIS server in the public network is in READ_ONLY mode.
+3. Collaborators see the results uploaded by the researcher.
+4. The researcher regularly synchronizes the remote server.
 
-- How to run OACIS with READ_ONLY mode
+''IMPORTANT'': Again, please let me emphasize that you should not launch OACIS in a public network without READ_ONLY mode because a malicious user can invoke any commands.
 
-  - Start OASIC with the following command.
+To launch OACIS in READ_ONLY mode, use this command.
+```sh
+bundle exec rake daemon:start OACIS_READ_ONLY=1
+```
 
-  ```sh
-  bundle exec rake daemon:start OACIS_READ_ONLY=1
-  ```
-- Tips:
+To synchronize result files, the following is a sample script.
 
-  - Shearing your results
-
-    You can run two OACIS processes on local host and public host. Then you can backup OACIS on local host and restore the data on public host on a periodic basis. This is a simple way to share your data with the others.
+```sh
+#!/bin/bash -eu
+mongodump --db oacis_development
+rsync -av --delete public/Result_development remote_server:/path/to/oacis/public
+rsync -av --delete dump remote_server:/path/to/oacis
+ssh remote_server "mongo oacis_development --eval 'db.dropDatabase();'"
+ssh remote_server "mongorestore --db oacis_development /path/to/oacis/dump/oacis_development"
+```
