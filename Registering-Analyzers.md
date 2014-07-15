@@ -16,3 +16,11 @@ Analyzer processes are executed as background jobs on the server where OACIS is 
 Therefore, analyzer must be set up in advance so that OACIS can properly execute the analyzer on the OACIS server.
 When registering an analyzer, you need to set the command to execute the analyzer as in the case of a simulator.
 
+Likewise simulators, the results of analyzers are stored automatically, and you can access them from a web-browser.
+Elapsed times, execution date and other meta-information are also stored.
+
+You can assign a set of parameters to an analysis.
+For example, let us consider an analyzer which calculates a time average for a time-series result.
+Usually an initial interval is removed from the analysis to let the time series equilibrated.
+In such case, you can specify the skip duration by making your analyzer accept a parameter.
+
