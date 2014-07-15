@@ -76,7 +76,9 @@ mongorestore --db oacis_development /path/to/DB_data/dump/oacis_development
 - MongoDB mongorestore: (http://docs.mongodb.org/manual/reference/program/mongorestore/)
 - MongoDB ObjectID: (http://docs.mongodb.org/manual/reference/object-id/)
 
-### READ_ONLY Mode
+## READ_ONLY Mode
+
+[[/images/sync_oacis.pdf|align=center|height=400px]]
 
 Considering to share your simulation results with remote researchers, you can run OACIS on a public host.
 In the above case, to make the public host be safe, you should run OACIS with READ_ONLY mode.
