@@ -85,6 +85,7 @@ If you launch OACIS in READ_ONLY mode, creating collections (simulators, paramet
 Therefore, you can more safely run OACIS server in a public network. (If you want to limit accessible people, please add authentication.)
 
 Typical work flow is the following. (See the above figure.)
+
 1. A researcher submit jobs to his computational server.
     - the results are stored in his OACIS.
 2. The researcher synchronize his data to the remote OACIS server using backup and restore commands.
