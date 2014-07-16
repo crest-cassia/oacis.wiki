@@ -12,6 +12,8 @@ The "on_parameter_set" analysis is typically calculating the ensemble averages a
 In OACIS, the collection created by an analyzer is called "analysis".
 The relation between "analyzer" and "analysis" is similar to the relation between "simulator" and  "run".
 
+[[/images/LayeredDataWithAnalysis.png|align=center|height=300px]]
+
 Analyzer processes are executed as background jobs on the server where OACIS is running.
 Therefore, analyzer must be set up in advance so that OACIS can properly execute the analyzer on the OACIS server.
 When registering an analyzer, you need to set the command to execute the analyzer as in the case of a simulator.
