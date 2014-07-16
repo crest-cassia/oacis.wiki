@@ -1,6 +1,6 @@
 ## About analyzers in OACIS
 
-Usually we need to execute a post-process against the simulation results in order to get insight from them.
+Usually we need to execute a post-process against the simulation results in order to get valuable information from them.
 Such post-processes are called "analyzer" in OACIS.
 
 There are two types of analyzers you can define.
