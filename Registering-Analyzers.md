@@ -36,14 +36,15 @@ You can set the definition of these parameters when registering an analyzer.
   - When you create an analysis, the analyzers are automatically executed in order of creation.
 - Likewise simulators, the results of the analyzers are stored automatically, and you can access them from a web-browser.
   - Elapsed times, execution date and other meta-information are also stored similarly.
-- When an analyzer is executed, a temporary directory is created, and in the temporary directory the  command is executed.
-  - Similar to a simulator, files created in the working directory is saved as is on the OACIS server. So your analyzer create output files on or below the current directory.
-  - If the `_output.json` is included in the output files, ...
+- When an analyzer is executed, a temporary directory (called "work directory) is created, and in this  directory the analyzer command is executed.
+  - Similar to a simulator, files created in the working directory is saved as is on the OACIS server. So your analyzer must create the output files under the current directory.
+  - If the `_output.json` is included in the output files, the file is parsed and stored in `result` field of the analysis.
+- The analyzed files (result files of runs) are also copied into the work directory.
+  - How these files are copied depend on the type of the analyzer. Details are shown later.
 
-### Auto-run option
-- OACIS has a function of automatic creation of analyses.
-  - For a "on_run" analyzer, you can set auto-run options "yes", "first-run-only", and "no" to an analyzer.
-    - When "yes", 
-You can automatically create an analysis 
+### An example of on_run analyzer
+
+### An example of on_parameter_set analyzer
 
 ### Requirements for analyzers
+
