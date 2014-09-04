@@ -6,6 +6,7 @@ Here, the way to submit a job through a job scheduler is described.
 - XSUB is a wrapper script to support various job schedulers and is available at https://github.com/crest-cassia/xsub.
   - Because job schedulers often have its own I/O format, we usually have to change job scripts to conform with its dialect.
   - XSUB is a wrapper script to absorb the difference between various job schedulers.
+<img src="https://cloud.githubusercontent.com/assets/5601253/3930847/998bb65e-244d-11e4-867f-fc5a786b7f97.png" width="500px"/>
 
 ## Using XSUB
 
