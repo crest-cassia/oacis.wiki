@@ -2,21 +2,24 @@
 
 - OACIS server
   - *nix OS
-    - Mac OS X, Ubuntu, and CentOS are most extensively tested.
-  - We strongly recommend you to launch OACIS within intranet.
-    - This is because OACIS can execute an arbitrary command in principle. If a malicious user have an access to OACIS, he/she can crack the computational hosts.
-    - To avoid security problems, we recommend OACIS to be operated in intranet and limit user access using firewall.
+    - Mac OS X, Ubuntu, and CentOS are extensively tested.
+    - Windows is not supported. (Cygwin is not supported either.)
+      - If you are using Windows, please use Linux on a virtual machine.
+  - We strongly recommend you to launch OACIS within an intranet.
+    - This is because OACIS can execute an arbitrary command as a simulator. If a malicious user have an access to OACIS, he/she can crack the computational hosts.
+    - To avoid security problems, we recommend you to run OACIS in an intranet and limit user access using firewall.
 - Computational server
   - *nix OS
     - Mac OS X, Ubuntu, and CentOS are most extensively tested. It should work on any *nix systems including cygwin as long as they have bash.
 - Client
-  - Google chrome and Firefox are tested. It will work on other modern browsers such as Safari or IE10.
+  - Google chrome and Firefox are tested. We believe it will work on other modern browsers such as Safari or IE10.
 
 ## Prerequisites for OACIS server
 
 - Ruby 1.9.3 or later. (1.9.3 is extensively tested.)
-- MongoDB 2.4 [official page](http://www.mongodb.org/)
+- MongoDB 2.4 or later. [official page](http://www.mongodb.org/)
 - bundler (http://bundler.io/)
+  - this is a tool to manage Ruby libraries.
 
 #### An installation procedure for Mac OS X
 
@@ -26,7 +29,7 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
 
   ```sh
   brew install rbenv        # install rbenv
-  echo 'if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi' >> ~/.bash_profile  # set up for rbenv
+  echo 'if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi' >> ~/.bashrc  # set up for rbenv
   brew install ruby-build   # install ruby-build
   rbenv install ruby-1.9.3  # install ruby-1.9.3
   rbenv rehash              # rbenv rehash must be called after installing new version of ruby
@@ -39,7 +42,7 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
     ruby --version  # => ruby 1.9.3p547 ....
     ```
 
-- Install mongo
+- Install mongoDB
 
   ```sh
   brew install mongo    # install mongodb
@@ -47,7 +50,7 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
   ```
 
   - The exact command of `launchctl` is shown when you run `brew info mongo`.
-  - Please make sure that "mongod" process is running. Run `ps aux | grep "[m]ongod"`.
+  - Please make sure that "mongod" process is running after install. Run `ps aux | grep "[m]ongod"`, and you'll find a _mongod_ process.
 - Install bundler gem by the following command.
 
   ```sh
