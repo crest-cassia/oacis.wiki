@@ -1,14 +1,15 @@
 ## System Overview
 
 OACIS is a job management software for large-scale simulations.
-It is a web-application developed based on Ruby on Rails framework, so users can submit their own simulation jobs to a host from a web-browsers easily.
-Results of these jobs are automatically downloaded from the remote host and users can access the results easily.
-
-It uses MongoDB as a storage. Simulation logs such as parameters, executed date, and elapsed time are stored.
-Output files created by simulators are stored on the file system.
+It is a web-application so users can submit their own simulation jobs to a host from a web-browsers easily.
+Results of these jobs are automatically downloaded from the remote hosts and users can access the results via browser.
+Execution logs such as parameters, executed date, and elapsed time are also automatically stored.
+Thus, you can skip tedious tasks and concentrate on productive parts of your research activities.
 
 The following figures shows a system overview.
-In addition to the application server developed on Rails, there are background daemon processes named "worker", which submits jobs to remote hosts, checks the status of the submitted jobs, and downloads the results after the jobs are finished.
+The web-application is developed using _Ruby on Rails_ framework.
+It uses _MongoDB_ as a its storage. It also uses a file system in order to store the output files created by simulators.
+In addition to the application server developed on Rails, there are background daemon processes named _worker_, which submits jobs to remote hosts, checks the status of the submitted jobs, and downloads the results after the jobs are finished.
 In short, the application server is responsible for the request handling and data management while the worker processes are responsible for the communication between remote servers.
 
 [[/images/SystemOverview.png|align=center|height=400px]]
@@ -31,9 +32,9 @@ It is possible to submit jobs either to laptops or high-end super-computers in a
 
 [[/images/LayeredData.png|align=center|height=300px]]
 
-The data structure has three layers: "Simulator"-"ParameterSet"-"Run".
+The data structure has three layers: **Simulator** - **ParameterSet** - **Run**.
 Each simulator has several parameter sets, and each parameter set has several runs.
-- "Simulator" denotes a simulator, which usually corresponds to one executable program.
+- **Simulator** denotes a simulator, which usually corresponds to one executable program.
   - Simulator has the information about the required parameters (parameter definitions) and the path to the simulator.
     - An example of parameter definitions looks like this.
     ```json
@@ -43,8 +44,8 @@ Each simulator has several parameter sets, and each parameter set has several ru
       "v": {type: "Float", default: 60.0}
     }
     ```
-- "ParameterSet" corresponds to a set of parameters.
+- **ParameterSet** corresponds to a set of parameters.
   - For example, when a simulator has two control parameters `L`, `N` and `v`, a set `{L: 100.0, N: 5, v: 30.0}` corresponds to a parameter set.
-- "Run" is an independent simulation run. Each run in a parameter set have a unique random number seed.
+- **Run** is an independent simulation run. Each run in a parameter set has a unique random-number seed.
 
-For each "Run", OACIS create a shell script to execute a simulation job.
+For each Run, OACIS create a shell script to execute a simulation job.
