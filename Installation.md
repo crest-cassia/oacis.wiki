@@ -100,7 +100,8 @@ We recommend you to set up firewall to prevent unintended user to access your se
 OACIS uses port 3000 and MongoDB uses 27017 by default.
 If you set up firewall so that these ports are accessible only from localhost, other malicious users can not access the server.
 
-Even when you block connections from other host, you can access OACIS via SSH port forwarding.
+#### SSH port forwarding
+You can access OACIS via SSH port forwarding from another host even after you set up the firewall.
 If OACIS is running on "server.example.com" for example, the following command forwards the port 3000 of server.example.com to localhost:3000.
 
 ```sh
@@ -114,7 +115,7 @@ After running this command, you can access OACIS at http://localhost:3000.
 - You can set up firewall at "System preferences"->"Security & Privacy"->"Firewall".
   - Enable firewall.
   - Click "Advanced". Set "ruby" to "Block incoming connections".
-- If you install MongoDB using homebrew, the default setting allow connections only from localhost.
+- If you install MongoDB using homebrew, connections from other host are denied by default.
 
 ## (Optional) Advanced setting
 
