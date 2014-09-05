@@ -71,7 +71,7 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
   ```sh
   ./bin/check_oacis_env
   ```
-  [[images/installation/check_oacis_env.png|align=center|height=400px]]
+  [[images/installation/check_oacis_env.png|align=center]]
 
 2. install dependent libraries (ruby gems) using bundle command
 
@@ -95,6 +95,8 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
     bundle exec rake daemon:restart
     ```
 4. Visit [http://localhost:3000](http://localhost:3000) using a browser. You'll find a top page of OACIS!!
+  [[images/installation/after_install.png|align=center|width=500px]]
+
 5. You can verify that "worker" process is also running. Click "Jobs" link in the navigation bar (a black bar on top of the page).
   - You'll find a message "Worker process is running" near top if the worker processes are running properly.
 
