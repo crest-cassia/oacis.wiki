@@ -55,6 +55,8 @@ Click [Host] in the navigation bar, and click [New Host] button to register a ne
 - User: {your user name}
 - Work base dir: "~/oacis_work" (You can set an arbitrary empty directory here.)
 
+[[images/minimum_usage/creating_host.png|align=center|width=400px]]
+
 You will find the details of other fields at [[Registering-Host]] page.
 
 Please make directory "~/oacis_work" in advance. Below this directory, work directories for each job are created.
@@ -72,6 +74,8 @@ Please make directory "~/oacis_work" in advance. Below this directory, work dire
   - Executable_on: "localhost"
 4. Click [Create Simulator] button and you will find a new simulator is registered to OACIS.
 
+[[images/minimum_usage/creating_simulator.png|align=center|width=400px]]
+
 ### creating a ParameterSet
 
 If you click a simulator in the simulator index page, you will find a list of parameter sets. Since no parameter sets have been created, you will find an empty list.
@@ -86,13 +90,14 @@ Tips:
   - For example, if you input {p1: "1,2,3,4,5", p2: "1.0,2.0"}, 10 parameter sets are created.
   - The number of parameter sets you can create at once is limited to 100 to prevent huge number of parameter sets are wrongly created by input errors.
     - If the number of created parameter sets exceeds 100, you will get an error message.
+  [[images/minimum_usage/creating_parameter_set.png|align=center|width=400px]]
 
 ### creating a Run (job submission)
 
 Create a run to submit a simulation job.
 In "Create New Runs" form, select number of runs and a host to submit to. Here please select "localhost".
 
-When you click "Preview" before you create a run, you will see a shell script which is going to be submitted.
+[[images/minimum_usage/creating_run.png|align=center|width=400px]]
 
 After you created a job, the job will automatically submitted to the specified host.
 
@@ -104,9 +109,13 @@ When submitted to the remote host, the status of the run changed to "submitted".
 After the job starts, the status becomes "running" and then it becomes "finished" or "failed" depending on the return code of the simulator.
 In the list, runs having each status are shown.
 
+[[images/minimum_usage/checking_job_status.png|align=center|width=400px]]
+
 ### accessing the job results
 
 After the job is finished, you can access the result file at each run's page.
 In that page, links to all the result files are shown. If a figure file is included, a thumbnail is shown in that page.
 If you click "About" tab, detailed information such as execution date and elapsed times are shown.
 The path where the result files are stored are also shown.
+
+[[images/minimum_usage/accessing_job_results.png|align=center|width=400px]]
