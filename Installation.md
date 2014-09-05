@@ -62,9 +62,14 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
 1. clone the repository on your machine and checkout the master branch
 
   ```sh
-  git clone -b master git@github.com:crest-cassia/oacis.git
+  git clone -b master https://github.com/crest-cassia/oacis.git
   cd oacis
-  git checkout master
+  ```
+
+  1.1. Run the following command. You can check if prerequisites are installed correctly.
+
+  ```sh
+  ./bin/check_oacis_env
   ```
 
 2. install dependent libraries (ruby gems) using bundle command
