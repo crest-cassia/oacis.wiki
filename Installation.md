@@ -71,6 +71,7 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
   ```sh
   ./bin/check_oacis_env
   ```
+  [[images/installation/check_oacis_env.png|align=center|height=400px]]
 
 2. install dependent libraries (ruby gems) using bundle command
 
