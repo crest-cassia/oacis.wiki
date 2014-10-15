@@ -4,7 +4,7 @@
   - *nix OS
     - Mac OS X, Ubuntu, and CentOS are extensively tested.
     - Windows is not supported. (Cygwin is not supported either.)
-      - If you are using Windows, please use Linux on a virtual machine.
+      - For windows users, an installation instruction on a virtual machine is provided below.
   - We strongly recommend you to launch OACIS within an intranet.
     - This is because OACIS can execute an arbitrary command as a simulator. If a malicious user have an access to OACIS, he/she can crack the computational hosts.
     - To avoid security problems, we recommend you to run OACIS in an intranet and limit user access using firewall.
@@ -14,7 +14,19 @@
 - Client
   - Google chrome and Firefox are tested. We believe it will work on other modern browsers such as Safari or IE10.
 
-## Prerequisites for OACIS server
+## Quick Installation using a virtual machine
+
+In order to quickly prepare OACIS environment, one easy way is to use a virtual machine.
+
+1. Install [virtual box](https://www.virtualbox.org/)
+2. Download _Ubuntu 14.04 64bit_ virtual machine image from [here](http://virtualboximages.com/Ubuntu+14.04.01+amd64+Desktop+VirtualBox+VDI)
+3. Start the downloaded Ubuntu virtual machine
+  - Initial root password is "adminuser". Change the root password on your responsibility.
+4. On the linux machine, download the installation script from [here](https://gist.github.com/ymurase/fbb924dc85e12f0781d4) and run it.
+
+## Manual installation
+
+### installing prerequisites
 
 - Ruby 1.9.3 or later. (1.9.3 is extensively tested.)
 - MongoDB 2.4 or later. [official page](http://www.mongodb.org/)
@@ -50,14 +62,14 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
   ```
 
   - The exact command of `launchctl` is shown when you run `brew info mongo`.
-  - Please make sure that "mongod" process is running after install. Run `ps aux | grep "[m]ongod"`, and you'll find a _mongod_ process.
+  - Please make sure that "mongod" process is running after install. Run `ps aux | grep "[m]ongod"`, and you will find a _mongod_ process.
 - Install bundler gem by the following command.
 
   ```sh
   gem install bundler
   ```
 
-## Setting up OACIS
+### Setting up OACIS
 
 1. clone the repository on your machine and checkout the master branch
 
@@ -100,7 +112,7 @@ If you are using [homebrew](http://brew.sh/) as a package manager, installation 
 5. You can verify that "worker" process is also running. Click "Jobs" link in the navigation bar (a black bar on top of the page).
   - You'll find a message "Worker process is running" near top if the worker processes are running properly.
 
-## Setting up Firewall
+### Setting up Firewall
 
 OACIS does not provide any user authentication. Therefore, it is accessible from any host in the network by default.
 We recommend you to set up firewall to prevent unintended user to access your server.
