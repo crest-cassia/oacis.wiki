@@ -1,14 +1,18 @@
 ## System Overview
 
-OACIS is a job management software for large-scale simulations.
-It is a web-application so users can submit their own simulation jobs to a host from a web-browsers easily.
-Results of these jobs are automatically downloaded from the remote hosts and users can access the results via browser.
-Execution logs such as parameters, executed date, and elapsed time are also automatically stored.
+OACIS is a job management software for large scale simulations.
+As the number of jobs expands with increasing complexity of computational studies, it is often difficult to keep vast and various simulation results in an organized way and to obtain meaningful insights from them.
+This is especially critical for the simulation models having many control parameters.
+OACIS is a job management software aiming at overcoming these difficulties.
+The software has a web browser front end, and users can submit various jobs to the appropriate hosts from a web browser easily.
+After these jobs are finished, all the result files are automatically downloaded from the computational hosts and stored in a traceable way together with logs of the date, host, and elapsed time of the jobs.
+Some visualization functionalities are also provided so that users can easily grasp the overview of the results distributed in a high-dimensional parameter space.
 Thus, you can skip tedious tasks and concentrate on productive parts of your research activities.
 
 The following figures shows a system overview.
 The web-application is developed using _Ruby on Rails_ framework.
-It uses _MongoDB_ as a its storage. It also uses a file system in order to store the output files created by simulators.
+It uses _MongoDB_ as its storage.
+Output files created by simulation jobs are stored in the file system.
 In addition to the application server developed on Rails, there are background daemon processes named _worker_, which submits jobs to remote hosts, checks the status of the submitted jobs, and downloads the results after the jobs are finished.
 In short, the application server is responsible for the request handling and data management while the worker processes are responsible for the communication between remote servers.
 
@@ -16,9 +20,9 @@ In short, the application server is responsible for the request handling and dat
 
 ## Typical sequence
 
-A typical sequence of the job execution is as follows. 
+A typical sequence of job executions is as follows.
 
-1. A job is created by a user using a web-browser (or command line interface).
+1. A user creates a job using a web-browser (or command line interface).
 2. The worker checks if there are available hosts to execute this job.
 3. If specified host is available, the worker generates a shell script to run the registered simulator and submits it to the job scheduler on that host.
 4. Then the worker periodically checks the status of the submitted jobs until the job finishes.
