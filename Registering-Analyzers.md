@@ -1,7 +1,7 @@
 ## About analyzers in OACIS
 
 ### Data structure overview
-Usually we need to execute a post-process against the simulation results in order to get valuable information from them.
+Usually we need to execute a post-process against the simulation results in order to get information from them.
 Such post-processes are called "analyzer" in OACIS.
 
 - There are two types of analyzers you can define.
@@ -44,7 +44,42 @@ You can set the definition of these parameters when registering an analyzer.
 
 ### An example of on_run analyzer
 
+Here, let us register an analyzer which create a plot of a time series.
+We assume the simulator creates a result file which shows time series in the following format.
+The first and second column shows the time step and the data respectively.
+
+```
+1 0.25
+2 0.3
+3 0.4
+...
+```
+
+When an analyzer is executed, the results of the run is copied below `_input/` directory.
+An analyzer should be implemented so that it reads the file in this directory.
+
+For example, let us create a plot using gnuplot.
+Create a .plt file as follows and save it in a path (e.g. '~/path/to/plot_timeseries.plt').
+
+```
+set term postscript eps
+set output "sample.eps"
+plot "_input/time_series.dat"
+```
+
+Now, let us register this analyzer to OACIS.
+Click [About] tab of the simulator, and then you'll see a button to register a new analyzer.
+Click it, and fill in the form as follows.
+
+| Field  | input           |
+|:------:|:----------------|
+| Name   | sample_analyzer |
+| Type   | on_run          |
+| Command| gnuplot ~/path/to/plot_timeseries.plt |
+
+After registering analyzer, you can execute analyzer after a Run is finished.
+The result of analysis is also accessible from a web-browser as the result of runs.
+
 ### An example of on_parameter_set analyzer
 
 ### Requirements for analyzers
-
