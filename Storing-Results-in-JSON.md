@@ -1,6 +1,6 @@
-By default, all the output files are stored in a file system.
+By default, all the output files are stored in the file system.
 In addition, you can store the values of the results in MongoDB.
-You can plot the results stored in DB in OACIS UI, so you can instantly visualize the results obtained from multiple jobs.
+Since the results stored in DB are easily plotted in the web-UI, you can instantly visualize the results obtained from multiple jobs.
 
 ## Preparation of the Simulator
 To store the results in DB, the output file must be a [JSON](http://json.org/) file.
