@@ -14,7 +14,8 @@ A sample output would look like the following.
   "a_hash_result": {"a": 0.5, "b": 0.2, "c": 0.9}
 }
 ```
-The result must be an object. You can use any string as a key, but we recommend to use a unified format in a simulator because a unified key is convenient for plotting.
+The result must be an object. You can use any string without "." as a key. (When the key includes ".", the results are not stored in DB.)
+We recommend to use a unified format in a simulator because a unified key is convenient for plotting.
 
 Similarly, `_output.json` created by an Analyzer is also stored in DB.
 
