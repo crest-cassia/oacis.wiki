@@ -77,9 +77,68 @@ Click it, and fill in the form as follows.
 | Type   | on_run          |
 | Command| gnuplot ~/path/to/plot_timeseries.plt |
 
+Other field is explained later.
+
 After registering analyzer, you can execute analyzer after a Run is finished.
 The result of analysis is also accessible from a web-browser as the result of runs.
 
+If you set "auto_run" field to "yes", the analyzer is executed automatically after a run finished successfully.
+If you choose "first run only", the analyzer is executed automatically for the first successfully finished run for each parameter set.
+
+If an analyzer receive parameters, the parameters are written into "_input.json" file in the following format.
+"analysis_parameters" and "simulation_parameters" respectively correspond to the parameters of analysis and run.
+
+```
+{
+ "analysis_parameters": {
+   "x": 0.1,
+   "y": 2
+ },
+ "simulation_parameters": {
+   "L": 32,
+   "T": 0.5
+ }
+}
+```
+
 ### An example of on_parameter_set analyzer
+
+Analyzer for a parameter set is similar to that for a run except for the files stored in "_input" directory and the format of "_input.json".
+
+Files of the runs are stored as follows.
+
+```
+_input/
+  #{run_id1}/
+    xxx.txt
+    yyy.txt       # result files of run_id1
+  #{run_id2}/
+    xxx.txt
+    yyy.txt       # result files of run_id2
+ .....
+```
+
+The input parameter is given by "_input.json" in the following format.
+
+```
+{
+  "analysis_parameters": {
+    "x": 0.1,
+    "y": 2
+  },
+  "simulation_parameters": {
+    "L": 32,
+    "T": 0.5
+  },
+  "run_ids": [
+    "run_id1",
+    "run_id2",
+    "run_id3"
+  ]
+}
+```
+
+You can choose "yes" or "no" for "auto_run" field.
+If "yes", it is automatically executed when all the runs belonging to a parameter set becomes either "finished" or "failed".
 
 ### Requirements for analyzers
