@@ -6,7 +6,6 @@ Welcome to the OACIS wiki!
 - [[Minimum Usage]]
   - [[Registering Host]]
   - [[Registering Simulator]]
-  - [[Registering Analyzer]]
 - Advanced Usage
   - [[Storing Results in JSON]]
   - [[Recording Simulator Versions]]
