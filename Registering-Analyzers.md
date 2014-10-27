@@ -141,4 +141,43 @@ The input parameter is given by "_input.json" in the following format.
 You can choose "yes" or "no" for "auto_run" field.
 If "yes", it is automatically executed when all the runs belonging to a parameter set becomes either "finished" or "failed".
 
-### Requirements for analyzers
+## Requirements for the analyzers
+
+Similar to simulators, there is a requirement for the analyzers registered in OACIS.
+
+1. Output files must be created under the current directory or its subdirectory.
+  - OACIS creates a temporary directory when executing an analyzer. All the files in the temporary directory is included in the database.
+
+## Fields of analyzer
+
+| Filed                  | Description                                       |
+|------------------------|---------------------------------------------------|
+|Name                    |Name of the analyzer. It must be unique in a simulator. |
+|Type                    |"on_run" or "on_parameter_set"                     |
+|Definition of Parameters |Definitions of input parameters of the analyzer. can be empty. |
+|Command                 |A command to execute analyzer.                     |
+|Pirnt version command   |A command to print analyzer version.               |
+|Auto Run                |Whether analyzer is executed automatically or not. |
+|Description             |An explanation of the simulator.                   |
+
+#### Note
+- **Name**:
+  - It must consist of ascii characters, numbers, and underscores. It must be unique in a simulator.
+- **Definition of parameters**:
+  - If the analyzer does not require a parameter, leave it blank.
+  - Each parameter definition consists of name, type, default value, and its description.
+    - Name is the name of the parameter. It must be unique in the simulator.
+    - For type, you can select from "Integer", "Float", "String", and "Boolean".
+    - Default value is the default value of the parameter.
+    - Description is an optional field. It is an explanation of that parameter.
+- **Command**:
+  - This command is called when executing the analyzer.
+  - Since the job is executed in a temporary work directory, please specify the command by an absolute path or a relative path from home directory.
+    - e.g., ~/path/to/simulator.out
+- **Print version command**:
+  - A command to print the version of the analyzer to the standard output.
+    - for example, `~/path/to/analyzer.out –version`
+    - if your simulator is managed using git, `cd ~/path/to && git describe --always` is one reasonable choice.
+- **Descriptoin**:
+  - An optional field.
+  - Fill in an explanation about the analyzer.
