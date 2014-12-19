@@ -95,9 +95,11 @@ Typical work flow is the following. (See the above figure.)
 
 ''IMPORTANT'': Again, please let me emphasize that you should not launch OACIS in a public network without READ_ONLY mode because a malicious user can invoke any commands.
 
-To launch OACIS in READ_ONLY mode, use this command.
-```sh
-bundle exec rake daemon:start OACIS_READ_ONLY=1
+To launch OACIS in READ_ONLY mode, create `config/user_config.yml` file as follows and restart the server.
+
+```user_config.yml
+---
+read_only: true
 ```
 
 To synchronize result files, the following is a sample script.
