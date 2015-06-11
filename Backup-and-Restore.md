@@ -49,7 +49,7 @@ Under this directory, sub-directories are created for each simulator where resul
 
 ### Restoring DB
 - Run the following command,
-  - IMPORTANT! : the command deletes all the collections used in OACIS. Please make sure the database is properly dumped before running the command.
+  - IMPORTANT! : the command deletes existing data used in OACIS, i.e., the data are overwritten.
 
 ```sh
 # clear the existing collection first.
